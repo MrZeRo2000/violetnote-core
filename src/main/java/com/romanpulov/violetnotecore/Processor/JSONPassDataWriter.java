@@ -29,6 +29,9 @@ public class JSONPassDataWriter extends JSONDataProcessor {
                 .putOpt(PassNote2.ATTR_CREATED_DATE, formatDate(passNote.getCreatedDate()))
                 .putOpt(PassNote2.ATTR_MODIFIED_DATE, formatDate(passNote.getModifiedDate()))
                 ;
+        if (passNote.getLabel() != null) {
+            jo.putOpt(PassNote2.ATTR_LABEL, passNote.getLabel().getCode());
+        }
 
         // attributes
         if ((passNote.getAttributes() != null) && !passNote.getAttributes().isEmpty()) {
