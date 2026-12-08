@@ -11,6 +11,7 @@ public class PassNote2 {
     public final static String ATTR_PASSWORD = "password";
     public final static String ATTR_URL = "url";
     public final static String ATTR_INFO = "info";
+    public final static String ATTR_LABEL = "label";
     public final static String ATTR_CREATED_DATE = "created date";
     public final static String ATTR_MODIFIED_DATE = "modified date";
     public final static String ATTR_ATTRIBUTES  = "attributes";
@@ -24,6 +25,8 @@ public class PassNote2 {
     private String url;
 
     private String info;
+
+    private LabelType label;
 
     private Date createdDate;
 
@@ -71,6 +74,14 @@ public class PassNote2 {
         this.info = info;
     }
 
+    public LabelType getLabel() {
+        return label;
+    }
+
+    public void setLabel(LabelType label) {
+        this.label = label;
+    }
+
     public Date getCreatedDate() {
         return createdDate;
     }
@@ -102,6 +113,7 @@ public class PassNote2 {
                 null,
                 null,
                 null,
+                null,
                 new Date(),
                 new Date()
         );
@@ -109,12 +121,13 @@ public class PassNote2 {
 
     public PassNote2() {}
 
-    public PassNote2(String system, String user, String password, String url, String info, Date createdDate, Date modifiedDate) {
+    public PassNote2(String system, String user, String password, String url, String info, LabelType label, Date createdDate, Date modifiedDate) {
         this.system = system;
         this.user = user;
         this.password = password;
         this.url = url;
         this.info = info;
+        this.label = label;
         this.createdDate = createdDate;
         this.modifiedDate = modifiedDate;
     }
@@ -129,6 +142,7 @@ public class PassNote2 {
                 password.equals(passNote2.password) &&
                 ((url == null && passNote2.url == null) || ((url != null) && (url.equals(passNote2.url)))) &&
                 ((info == null && passNote2.info == null) || ((info != null) && (info.equals(passNote2.info)))) &&
+                ((label == null && passNote2.label == null) || ((label != null) && (label.equals(passNote2.label)))) &&
                 ((attributes == null && passNote2.attributes == null) || ((attributes != null) && (attributes.equals(passNote2.attributes))));
     }
 
@@ -145,10 +159,10 @@ public class PassNote2 {
                 ", password='" + getPassword() + '\'' +
                 ", url='" + getUrl() + '\'' +
                 ", info='" + getInfo() + '\'' +
+                ", label='" + getLabel() + '\'' +
                 ", createdDate=" + getCreatedDate() +
                 ", modifiedDate=" + getModifiedDate() +
                 (Objects.isNull(attributes) ? ", no passDataAttributes" :", passDataAttributes=" + getAttributes()) +
                 '}';
     }
-
 }

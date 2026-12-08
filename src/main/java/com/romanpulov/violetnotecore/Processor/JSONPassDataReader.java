@@ -22,6 +22,7 @@ public class JSONPassDataReader extends JSONDataProcessor {
                 jo.optString(PassNote2.ATTR_PASSWORD, null),
                 jo.optString(PassNote2.ATTR_URL, null),
                 jo.optString(PassNote2.ATTR_INFO, null),
+                LabelType.fromCode(jo.optInt(PassNote2.ATTR_LABEL, -1)).orElse(null),
                 parseDate(jo.optString(PassNote2.ATTR_CREATED_DATE, null)),
                 parseDate(jo.optString(PassNote2.ATTR_MODIFIED_DATE, null))
         );

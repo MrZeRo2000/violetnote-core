@@ -1,9 +1,6 @@
 package com.romanpulov.violetnotecore;
 
-import com.romanpulov.violetnotecore.Model.PassCategory2;
-import com.romanpulov.violetnotecore.Model.PassData2;
-import com.romanpulov.violetnotecore.Model.PassDataAttribute;
-import com.romanpulov.violetnotecore.Model.PassNote2;
+import com.romanpulov.violetnotecore.Model.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,8 +14,8 @@ public class TestPassData2Generator {
 
         // category 1 - list
         List<PassNote2> passNoteList1 = new ArrayList<>();
-        passNoteList1.add(new PassNote2("System 1", "User 1", "Password 1", "URL 1", "Info 1", null, null));
-        passNoteList1.add(new PassNote2("System 2", "User 2", "Password 2", "URL 2", "Info 2", null, null));
+        passNoteList1.add(new PassNote2("System 1", "User 1", "Password 1", "URL 1", "Info 1", null, null, null));
+        passNoteList1.add(new PassNote2("System 2", "User 2", "Password 2", "URL 2", "Info 2", LabelType.METER, null, null));
 
         passCategory1.setNoteList(passNoteList1);
 
@@ -27,7 +24,7 @@ public class TestPassData2Generator {
 
         // category 2 - list
         List<PassNote2> passNoteList2 = new ArrayList<>();
-        passNoteList2.add(new PassNote2("System 3", "User 3", "Password 3", "URL 3", "Info 3", null, null));
+        passNoteList2.add(new PassNote2("System 3", "User 3", "Password 3", "URL 3", "Info 3", LabelType.QUESTION, null, null));
 
         passCategory2.setNoteList(passNoteList2);
 
@@ -53,6 +50,7 @@ public class TestPassData2Generator {
                         "URL " + categoryNum + noteNum,
                         "Info " + categoryNum + noteNum,
                         null,
+                        null,
                         null
                 ));
             }
@@ -71,9 +69,9 @@ public class TestPassData2Generator {
 
         // category 1 - list
         List<PassNote2> passNoteList1 = new ArrayList<>();
-        passNoteList1.add(new PassNote2("System 1", "User 1", "Password 1", "URL 1", "Info 1", null, null));
+        passNoteList1.add(new PassNote2("System 1", "User 1", "Password 1", "URL 1", "Info 1", null, null, null));
 
-        PassNote2 passNote12 = new PassNote2("System 2", "User 2", "Password 2", "URL 2", "Info 2", null, null);
+        PassNote2 passNote12 = new PassNote2("System 2", "User 2", "Password 2", "URL 2", "Info 2", null, null, null);
         passNote12.setAttributes(List.of(
                 new PassDataAttribute("Personal account", "03344"),
                 new PassDataAttribute("Alias", "Navy")
@@ -88,7 +86,7 @@ public class TestPassData2Generator {
 
         // category 2 - list
         List<PassNote2> passNoteList2 = new ArrayList<>();
-        passNoteList2.add(new PassNote2("System 3", "User 3", "Password 3", "URL 3", "Info 3", null, null));
+        passNoteList2.add(new PassNote2("System 3", "User 3", "Password 3", "URL 3", "Info 3", null, null, null));
 
         passCategory2.setNoteList(passNoteList2);
 

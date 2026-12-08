@@ -1,5 +1,6 @@
 package com.romanpulov.violetnotecore;
 
+import com.romanpulov.violetnotecore.Model.LabelType;
 import com.romanpulov.violetnotecore.Model.PassNote2;
 import org.json.*;
 import org.junit.jupiter.api.Test;
@@ -14,17 +15,17 @@ public class TestJSONSerialization {
 
     @Test
     public void testJSONPassNote2() {
-        PassNote2 passNote = new PassNote2("System", "User", "Password", "URL", "Info", null, null);
+        PassNote2 passNote = new PassNote2("System", "User", "Password", "URL", "Info", LabelType.MAIN, null, null);
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("passNote", passNote);
 
-        System.out.println(jsonObject.toString());
+        System.out.println(jsonObject);
 
         JSONArray ja = new JSONArray();
         ja.put(passNote);
 
-        System.out.println(ja.toString());
+        System.out.println(ja);
 
         JSONObject jo1 = new JSONObject();
         jo1.put("system", "System");
@@ -39,7 +40,7 @@ public class TestJSONSerialization {
         ja12.put(jo1);
         ja12.put(jo2);
 
-        System.out.println(ja12.toString());
+        System.out.println(ja12);
     }
 
     @Test
@@ -78,12 +79,7 @@ public class TestJSONSerialization {
         assertNotNull(ja);
 
         final InputStream badInputStream = new ByteArrayInputStream(badJson.getBytes());
-        assertThrows(JSONException.class, new Executable() {
-            @Override
-            public void execute() throws Throwable {
-                new JSONObject(new JSONTokener(badInputStream));
-            }
-        });
+        assertThrows(JSONException.class, () -> new JSONObject(new JSONTokener(badInputStream)));
     }
 
 }

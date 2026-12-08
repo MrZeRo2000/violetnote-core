@@ -6,6 +6,11 @@ import org.junit.jupiter.api.Test;
 public class TestLabelType {
     @Test
     void testFromCodeOutOfScope() {
+        var resultMinusOne = LabelType.fromCode(-1);
+        Assertions.assertFalse(resultMinusOne.isPresent());
+        Assertions.assertNull(LabelType.fromCode(-1).orElse(null));
+
+
         var result0 = LabelType.fromCode(0);
         Assertions.assertFalse(result0.isPresent());
 

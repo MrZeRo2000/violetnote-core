@@ -14,6 +14,7 @@ public final class PassData2ConverterService {
                 passNote.getPassword(),
                 passNote.getCustom() + passNote.getComments(),
                 passNote.getInfo(),
+                null,
                 passNote.getCreatedDate(),
                 passNote.getModifiedDate()
         );

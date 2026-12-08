@@ -1,9 +1,9 @@
 package com.romanpulov.violetnotecore.Processor;
 
+import com.romanpulov.violetnotecore.Model.LabelType;
 import com.romanpulov.violetnotecore.Model.PassCategory2;
 import com.romanpulov.violetnotecore.Model.PassData2;
 import com.romanpulov.violetnotecore.Model.PassNote2;
-import com.romanpulov.violetnotecore.Processor.JSONPassDataWriter;
 import com.romanpulov.violetnotecore.TestPassData2Generator;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -18,8 +18,8 @@ public class TestJSONPassDataWriter {
 
     @Test
     public void testWritePassNotes() {
-        PassNote2 passNote1 = new PassNote2("System", "User", "Password", "URL", "Info", null, null);
-        PassNote2 passNote2 = new PassNote2("System2", "User2", "Password2", null, null, new Date(), null);
+        PassNote2 passNote1 = new PassNote2("System", "User", "Password", "URL", "Info", null, null, null);
+        PassNote2 passNote2 = new PassNote2("System2", "User2", "Password2", null, null, LabelType.METER, new Date(), null);
 
         JSONPassDataWriter writer = new JSONPassDataWriter(null);
         JSONArray ja = writer.writePassNoteList(Arrays.asList(passNote1, passNote2));
@@ -29,8 +29,8 @@ public class TestJSONPassDataWriter {
 
     @Test
     public void testWritePassCategory() {
-        PassNote2 passNote1 = new PassNote2("System", "User", "Password", "URL", "Info", null, null);
-        PassNote2 passNote2 = new PassNote2("System2", "User2", "Password2", null, null, new Date(), null);
+        PassNote2 passNote1 = new PassNote2("System", "User", "Password", "URL", "Info", null, null, null);
+        PassNote2 passNote2 = new PassNote2("System2", "User2", "Password2", null, null, LabelType.METER, new Date(), null);
 
         PassCategory2 passCategory = new PassCategory2("Category 1");
         passCategory.setNoteList(Arrays.asList(passNote1, passNote2));
