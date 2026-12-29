@@ -28,10 +28,7 @@ public class PassNote extends PassDataItem {
     private Date modifiedDate;
     private boolean isActive;
 
-    public PassNote() {
-        this.createdDate = new Date();
-        this.modifiedDate = new Date();
-    }
+    public PassNote() { }
 
     /**
      * Constructor for PassNote
